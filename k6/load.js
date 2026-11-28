@@ -63,7 +63,7 @@ export default function (data) {
       check(del, { 'delete: 204': (r) => r.status === 204 });
     }
   }
-  sleep(0.5);
+  sleep(Number(__ENV.THINK_TIME || 0.5));
 }
 
 // Runs once at the end: remove the seeded issues so reruns start clean.
