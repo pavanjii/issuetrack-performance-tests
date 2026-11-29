@@ -36,7 +36,7 @@ export function setup() {
 
 export default function (data) {
   const { token, ids } = data;
-  const roll = Math.random() * (__ENV.READ_ONLY ? 0.9 : 1);
+  const roll = Math.random();
 
   if (roll < 0.7) {
     // 70%: list all issues
