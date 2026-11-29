@@ -19,7 +19,7 @@ Method, caveats, and the things that did not help are below.
 - Node.js v22.11.0, k6 v2.4.0
 - k6 and the API run on the same machine, so they compete for CPU
 - API versions tested ([issuetrack-api](https://github.com/pavanjii/issuetrack-api)):
-  - `master` at `44d1145`
+  - `44d1145`: `master` before the cache was merged (baseline)
   - `perf/store-cache` at `3d4fb65` (in-memory cache)
   - `perf/list-pagination` at `0c6a0e0` (cache plus pagination)
 - The API's general rate limit is 100 requests per 15 minutes, which would return `429` after the first 100 requests of any load test. For test runs it is raised through an environment variable (`RATE_LIMIT_GENERAL_MAX=1000000`); the default is unchanged.
@@ -76,10 +76,10 @@ The store keeps the parsed issues in memory and reloads them only when the file'
 
 **Controlled comparison.** `GET /issues/:id` at 2,000 issues, 50 users, no think time, 30 s per run. `scripts/compare-branches.ps1` alternates the branches, restarting the API each time. Requests per second:
 
-| Branch | Run 1 | Run 2 | Run 3 | Median |
+| Version | Run 1 | Run 2 | Run 3 | Median |
 |---|---|---|---|---|
-| `master` | 156 | 154 | 170 | **156** |
-| `perf/store-cache` | 693 | 663 | 740 | **693** |
+| Before cache (`44d1145`) | 156 | 154 | 170 | **156** |
+| With cache (`3d4fb65`) | 693 | 663 | 740 | **693** |
 
 The slowest cached run is about 3.9x the fastest uncached run, so the gap is well outside the run-to-run spread (about 10%).
 
